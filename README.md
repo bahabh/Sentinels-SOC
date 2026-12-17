@@ -35,6 +35,24 @@ Security teams use specialized platforms for monitoring, investigation, intellig
 - enrich observable data through MISP and Cortex;
 - display recent incidents in one dashboard.
 
+## Project screenshots
+
+### Sentinels SOC dashboard
+
+The dashboard brings together monitoring, automation, threat intelligence, the local AI assistant, and live alert visibility in one interface.
+
+<p align="center">
+  <img src="docs/images/soc-dashboard.webp" alt="Sentinels SOC dashboard showing service panels and live alerts" width="100%">
+</p>
+
+### Virtual lab architecture
+
+The lab is organized into production, attack/test, and management networks, with OPNsense routing between them and Ollama running locally on the host machine.
+
+<p align="center">
+  <img src="docs/images/lab-architecture.webp" alt="VirtualBox Sentinels SOC lab architecture" width="100%">
+</p>
+
 ## Architecture
 
 The VirtualBox laboratory uses three logical networks:
@@ -60,6 +78,14 @@ See [the architecture diagram](docs/architecture.svg).
 ## Main alert workflow
 
 ![Main workflow](docs/workflow.svg)
+
+### n8n workflow implementation
+
+The screenshot below shows the implemented n8n workflow, including the LLM analysis, ML assessment, MISP/Cortex enrichment, merge, TheHive submission, and email notification nodes.
+
+<p align="center">
+  <img src="docs/images/n8n-alert-workflow.webp" alt="n8n workflow for Wazuh alert analysis, enrichment and TheHive submission" width="100%">
+</p>
 
 1. The Wazuh Agent forwards endpoint events to the Wazuh Manager for analysis.
 2. A selected Wazuh alert enters n8n through the `Wazuh-Alert` POST webhook.
