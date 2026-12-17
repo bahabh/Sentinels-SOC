@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<rect width="1400" height="760" fill="#0b1220"/>
+<text x="700" y="54" fill="#f1f5f9" text-anchor="middle" font-family="Arial" font-size="30" font-weight="bold">SENTINELS SOC — LAB ARCHITECTURE</text>
+<text x="700" y="88" fill="#94a3b8" text-anchor="middle" font-family="Arial" font-size="16">Documentation-only network addresses shown</text>
+<rect x="70" y="125" width="1260" height="135" rx="20" fill="#172554" stroke="#60a5fa" stroke-width="2"/>
+<text x="105" y="163" fill="#bfdbfe" font-family="Arial" font-size="22" font-weight="bold">WINDOWS HOST</text>
+<rect x="120" y="184" width="400" height="58" rx="12" fill="#1e3a8a"/><text x="320" y="220" fill="#fff" text-anchor="middle" font-family="Arial" font-size="18">VirtualBox • Ollama • Llama 3.1 8B</text>
+<rect x="870" y="184" width="400" height="58" rx="12" fill="#164e63"/><text x="1070" y="220" fill="#fff" text-anchor="middle" font-family="Arial" font-size="18">Open WebUI</text>
+<rect x="70" y="305" width="1260" height="390" rx="22" fill="#111827" stroke="#8b5cf6" stroke-width="2"/>
+<text x="105" y="345" fill="#c4b5fd" font-family="Arial" font-size="22" font-weight="bold">VIRTUALBOX SOC LAB</text>
+<rect x="105" y="390" width="300" height="250" rx="16" fill="#082f49" stroke="#38bdf8" stroke-width="2"/>
+<text x="255" y="430" fill="#bae6fd" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold">ATTACK / TEST</text>
+<text x="255" y="462" fill="#e0f2fe" text-anchor="middle" font-family="Arial" font-size="15">198.51.100.0/24</text>
+<text x="255" y="535" fill="#fff" text-anchor="middle" font-family="Arial" font-size="22">Kali Linux</text>
+<text x="255" y="570" fill="#bae6fd" text-anchor="middle" font-family="Arial" font-size="14">Controlled test source</text>
+<rect x="550" y="390" width="300" height="250" rx="16" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+<text x="700" y="430" fill="#a7f3d0" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold">PRODUCTION</text>
+<text x="700" y="462" fill="#d1fae5" text-anchor="middle" font-family="Arial" font-size="15">192.0.2.0/24</text>
+<text x="700" y="535" fill="#fff" text-anchor="middle" font-family="Arial" font-size="22">Linux Target</text>
+<text x="700" y="570" fill="#a7f3d0" text-anchor="middle" font-family="Arial" font-size="14">Apache • Postfix • Wazuh Agent</text>
+<rect x="995" y="390" width="300" height="250" rx="16" fill="#431407" stroke="#fb923c" stroke-width="2"/>
+<text x="1145" y="430" fill="#fed7aa" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold">MANAGEMENT</text>
+<text x="1145" y="462" fill="#ffedd5" text-anchor="middle" font-family="Arial" font-size="15">203.0.113.0/24</text>
+<text x="1145" y="510" fill="#fff" text-anchor="middle" font-family="Arial" font-size="20">Wazuh Manager</text>
+<text x="1145" y="542" fill="#fff" text-anchor="middle" font-family="Arial" font-size="17">FastAPI ML API</text>
+<text x="1145" y="575" fill="#fff" text-anchor="middle" font-family="Arial" font-size="17">SOAR VM: n8n • TheHive</text>
+<text x="1145" y="603" fill="#fff" text-anchor="middle" font-family="Arial" font-size="17">MISP • Cortex • Dashy</text>
+<path d="M405 515 H550 M850 515 H995" stroke="#93c5fd" stroke-width="4" fill="none"/>
+<text x="700" y="670" fill="#94a3b8" text-anchor="middle" font-family="Arial" font-size="13">OPNsense provides virtual routing and firewalling between lab networks</text>
+</svg>
