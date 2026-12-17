@@ -1,0 +1,41 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# ML artifacts and datasets
+*.joblib
+*.pkl
+*.pickle
+*.h5
+*.onnx
+data/
+datasets/
+models/
+
+# Logs, backups and exports
+*.log
+*.log.*
+alerts.json
+archives/
+backups/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
