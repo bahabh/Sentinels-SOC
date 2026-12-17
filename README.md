@@ -138,34 +138,39 @@ Separate CIC-IDS2017 experiments produced strong metrics on one split but poor g
 
 ```text
 Sentinels-SOC/
+├── .gitignore
 ├── README.md
+├── PUBLISHING.md
 ├── SECURITY.md
+├── configuration/
+│   ├── README.md
+│   └── examples/
+│       ├── docker-compose.example.yml
+│       └── .env.example
+├── dashboard/
+│   ├── README.md
+│   └── dashy-config.example.yml
 ├── docs/
 │   ├── architecture.svg
 │   ├── workflow.svg
 │   ├── PROJECT_STATUS.md
 │   └── REFERENCES.md
-├── workflows/
-│   ├── wazuh-alert-workflow.example.json
-│   ├── dashy-live-alerts.example.json
-│   └── README.md
-├── dashboard/
-│   ├── dashy-config.example.yml
-│   └── README.md
+├── examples/
+│   └── sample-alert-redacted.md
 ├── live-alerts/
 │   ├── app.py
-│   └── README.md
-├── configuration/
-│   └── examples/
-│       ├── docker-compose.example.yml
-│       └── .env.example
+│   ├── README.md
+│   └── .env.example
 ├── machine-learning/
+│   ├── README.md
 │   └── ml-service/
 │       ├── main.py
 │       ├── requirements.txt
 │       └── README.md
-└── examples/
-    └── sample-alert-redacted.md
+└── workflows/
+    ├── wazuh-alert-workflow.example.json
+    ├── dashy-live-alerts.example.json
+    └── README.md
 ```
 
 The configuration and workflow files are sanitized examples. Workflow exports have credentials and instance-specific identifiers removed and are deliberately inactive. Replace placeholders and recreate credentials in your own environment before testing. The Docker Compose example is a lab template, not a production-hardened deployment.
@@ -194,7 +199,7 @@ The sample Cortex alert showed a `Waiting` status, not a completed VirusTotal re
 
 This project is for education and defensive testing in an isolated lab that you own or are authorized to administer. Do not use test scenarios against systems without explicit permission. ML predictions and enrichment results are supporting information, not authoritative verdicts. Keep human review in the response process.
 
-Never commit `.env` files, passwords, API keys, tokens, private certificates, unredacted logs, model binaries or private datasets. See [SECURITY.md](SECURITY.md) and [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+Never commit `.env` files, passwords, API keys, tokens, private certificates, unredacted logs, model binaries or private datasets. See [SECURITY.md](SECURITY.md), [PUBLISHING.md](PUBLISHING.md), and [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
 ## License
 
