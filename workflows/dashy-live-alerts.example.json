@@ -1,0 +1,109 @@
+{
+  "name": "Dashy - TheHive Live Alerts (Example)",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "soc-dashboard/alerts",
+        "authentication": "basicAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b0f6c160-0001-4000-9000-000000000001",
+      "name": "Webhook"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://YOUR-THEHIVE-HOST:9000/api/v1/query",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"query\": [\n    {\n      \"_name\": \"listAlert\"\n    },\n    {\n      \"_name\": \"sort\",\n      \"_fields\": [\n        {\n          \"_createdAt\": \"desc\"\n        }\n      ]\n    },\n    {\n      \"_name\": \"page\",\n      \"from\": 0,\n      \"to\": 10\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        160,
+        0
+      ],
+      "id": "b0f6c160-0001-4000-9000-000000000002",
+      "name": "Get TheHive Alerts"
+    },
+    {
+      "parameters": {
+        "jsCode": "const alerts = $input.all().flatMap(item => Array.isArray(item.json) ? item.json : [item.json]);\\nreturn alerts.map(alert => ({ json: { id: alert._id, title: alert.title || \"Untitled alert\", severity: alert.severity, status: alert.status, date: alert.date || alert._createdAt, source: alert.source, type: alert.type } }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        336,
+        0
+      ],
+      "id": "b0f6c160-0001-4000-9000-000000000003",
+      "name": "Format Dashboard Alerts"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        512,
+        0
+      ],
+      "id": "b0f6c160-0001-4000-9000-000000000004",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get TheHive Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get TheHive Alerts": {
+      "main": [
+        [
+          {
+            "node": "Format Dashboard Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Dashboard Alerts": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "tags": []
+}
