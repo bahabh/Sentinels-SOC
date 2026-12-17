@@ -41,16 +41,16 @@ The VirtualBox laboratory uses three logical networks:
 
 | Network | Subnet | Role |
 |---|---|---|
-| Production | `10.10.10.0/24` | Monitored Linux target |
-| Attack / test | `10.10.20.0/24` | Controlled test source (Kali) |
-| Management | `10.10.30.0/24` | Wazuh and SOAR infrastructure |
+| Production | `192.0.2.0/24` | Monitored Linux target |
+| Attack / test | `198.51.100.0/24` | Controlled test source (Kali) |
+| Management | `203.0.113.0/24` | Wazuh and SOAR infrastructure |
 
 | Machine | Lab address | Main components |
 |---|---:|---|
-| Kali Linux | `10.10.20.10` | Controlled test activity |
-| Target (`cible-srvr`) | `10.10.10.10` | Linux, Apache, Postfix, Wazuh Agent |
-| Wazuh VM (`wazuhsrvr`) | `10.10.30.10` | Wazuh Manager, Indexer, Dashboard, FastAPI ML API, Random Forest model |
-| SOAR VM (`soarsrvr`) | `10.10.30.11` | Docker stack: n8n, TheHive, MISP, Cortex, Redis and Dashy; separate Python live-alert display |
+| Kali Linux | `198.51.100.10` | Controlled test activity |
+| Target (`cible-srvr`) | `192.0.2.10` | Linux, Apache, Postfix, Wazuh Agent |
+| Wazuh VM (`wazuhsrvr`) | `203.0.113.10` | Wazuh Manager, Indexer, Dashboard, FastAPI ML API, Random Forest model |
+| SOAR VM (`soarsrvr`) | `203.0.113.11` | Docker stack: n8n, TheHive, MISP, Cortex, Redis and Dashy; separate Python live-alert display |
 | Windows host | Host machine | VirtualBox, Ollama, Llama 3.1 8B and Open WebUI |
 
 OPNsense routes and filters traffic between the lab networks. Wazuh also received OPNsense `filterlog` events in the lab (example rule `100112`). This is evidence of observed firewall events, not proof that every firewall event is comprehensively monitored.
@@ -112,10 +112,10 @@ One supplied TheHive alert showed:
 - Wazuh rule `2502`, level `10`, agent `cible-srvr`;
 - MITRE technique `T1110` and tactic `Credential Access`;
 - Random Forest prediction `benign`, attack probability `27.94%`, explicitly **advisory only**;
-- MISP indicator `10.10.20.10`, type `ip-src`, event **SOC Lab - Kali SSH Attack Simulation** (event ID `1`);
+- MISP indicator `198.51.100.10`, type `ip-src`, event **SOC Lab - Kali SSH Attack Simulation** (event ID `1`);
 - Cortex analyzer `VirusTotal_GetReport_3_1`, with status `Waiting` in that captured example.
 
-The private IP addresses above describe this project's isolated lab. They are examples, not public service endpoints.
+The addresses shown above use documentation-only ranges in this public example. Replace them with your own private addresses when building a lab.
 
 ## Machine-learning notes and limitations
 
