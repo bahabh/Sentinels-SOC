@@ -1,0 +1,84 @@
+# Sanitized example based on the Sentinels SOC Dashy configuration.
+# Replace hostnames and add your own icon assets.
+appConfig:
+  theme: glass-2
+  layout: masonry
+  iconSize: medium
+  language: en
+  statusCheck: true
+  statusCheckInterval: 0
+  externalStyleSheet: https://fonts.googleapis.com/css2?family=Science+Gothic:wght@400..900&display=swap
+  customCss: >-
+    .page-titles { display: flex !important; justify-content: center !important;
+    width: 100%; } .page-titles h1 { font-family: 'Science Gothic', sans-serif
+    !important; font-weight: 700; text-align: center; }
+pageInfo:
+  title: Sentinels SOC
+  description: Security Operations | Monitoring, Intelligence & Incident Response
+sections:
+  - name: Incident & Monitoring
+    icon: fas fa-shield-alt
+    items:
+      - title: Wazuh
+        description: Security monitoring and alerts
+        icon: wazuh.png
+        url: https://YOUR-WAZUH-DASHBOARD
+        target: newtab
+      - title: TheHive
+        description: Incident and case management
+        icon: thehive.png
+        url: http://YOUR-SOAR-HOST:9000
+        target: newtab
+  - name: Automation & Response
+    icon: fas fa-project-diagram
+    items:
+      - title: n8n
+        description: SOC automation workflows
+        icon: n8n.png
+        url: http://YOUR-SOAR-HOST:5678
+        target: newtab
+      - title: Response Center
+        description: Analyst-approved firewall response — coming soon
+        icon: fas fa-user-shield
+        url: http://YOUR-SOAR-HOST:5678
+        target: newtab
+    displayData:
+      cols: -0.1
+  - name: DATE & TIME
+    widgets:
+      - type: clock
+    displayData:
+      cols: 2
+    items: []
+  - name: Threat Intelligence
+    icon: fas fa-database
+    items:
+      - title: MISP
+        description: Threat intelligence platform
+        icon: misp.png
+        url: http://YOUR-SOAR-HOST
+        target: newtab
+      - title: Cortex
+        description: Observable analysis
+        icon: cortex.png
+        url: http://YOUR-SOAR-HOST:9001
+        target: newtab
+  - name: AI Assistant
+    icon: fas fa-brain
+    items:
+      - title: Open WebUI
+        description: Local AI assistant powered by Ollama
+        icon: fas fa-brain
+        url: http://YOUR-WINDOWS-HOST:8080
+        target: newtab
+  - name: Live SOC Alerts
+    icon: fas fa-bell
+    widgets:
+      - type: iframe
+        options:
+          url: http://YOUR-SOAR-HOST:8090
+          frameHeight: 230
+    displayData:
+      rows: 2
+      cols: 2
+pages: []
