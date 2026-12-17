@@ -1,0 +1,165 @@
+# Sanitized lab example. Review images, mounts, resource limits and network exposure.
+# Never commit the real .env file. This is not production-hardened.
+
+services:
+  thehive:
+    image: strangebee/thehive:5.2
+    container_name: thehive
+    restart: unless-stopped
+    depends_on: [cassandra, elasticsearch, cortex]
+    mem_limit: 2g
+    ports:
+      - "${SOAR_BIND_IP:-127.0.0.1}:9000:9000"
+    environment:
+      - JVM_OPTS=-Xms1024M -Xmx1024M
+    command:
+      - --secret
+      - "${THEHIVE_SECRET:?Set THEHIVE_SECRET in your private .env}"
+      - --cql-hostnames
+      - cassandra
+      - --index-backend
+      - elasticsearch
+      - --es-hostnames
+      - elasticsearch
+      - --cortex-port
+      - "9001"
+      - --cortex-keys
+      - "${THEHIVE_CORTEX_API_KEY:?Set THEHIVE_CORTEX_API_KEY in your private .env}"
+    volumes:
+      - ./thehive/conf/application.conf:/etc/thehive/application.conf
+      - ./thehive/misp.jks:/etc/thehive/misp.jks
+      - thehivedata:/opt/thehive/data
+    networks: [SOC_NET]
+
+  cassandra:
+    image: cassandra:4
+    container_name: cassandra
+    restart: unless-stopped
+    mem_limit: 2g
+    environment:
+      - CASSANDRA_CLUSTER_NAME=TheHive
+    volumes:
+      - cassandradata:/var/lib/cassandra
+    networks: [SOC_NET]
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.9
+    container_name: elasticsearch
+    restart: unless-stopped
+    mem_limit: 2g
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - cluster.name=hive
+      - http.host=0.0.0.0
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    volumes:
+      - elasticsearchdata:/usr/share/elasticsearch/data
+    networks: [SOC_NET]
+
+  cortex:
+    image: thehiveproject/cortex:latest
+    container_name: cortex
+    restart: unless-stopped
+    depends_on: [elasticsearch]
+    ports:
+      - "${SOAR_BIND_IP:-127.0.0.1}:9001:9001"
+    command: ["--es-uri", "http://elasticsearch:9200"]
+    environment:
+      - job_directory=/tmp/cortex-jobs
+      - docker_job_directory=/tmp/cortex-jobs
+    volumes:
+      # Docker socket access provides substantial host control.
+      # Keep only if Docker-based analyzers require it, in a trusted lab.
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /tmp/cortex-jobs:/tmp/cortex-jobs
+      - ./cortex/logs:/var/log/cortex
+    networks: [SOC_NET]
+
+  misp:
+    image: coolacid/misp-docker:core-latest
+    container_name: misp
+    restart: unless-stopped
+    depends_on: [misp_mysql, redis]
+    ports:
+      - "${SOAR_BIND_IP:-127.0.0.1}:80:80"
+      - "${SOAR_BIND_IP:-127.0.0.1}:443:443"
+    volumes:
+      - ./misp/server-configs/:/var/www/MISP/app/Config/
+      - ./misp/ssl/:/etc/nginx/certs
+      - ./misp/logs/:/var/www/MISP/app/tmp/logs/
+      - mispdata:/var/www/MISP/app/files
+    environment:
+      - MYSQL_HOST=misp_mysql
+      - MYSQL_DATABASE=mispdb
+      - MYSQL_USER=mispuser
+      - MYSQL_PASSWORD=${MISP_MYSQL_PASSWORD:?Set MISP_MYSQL_PASSWORD in your private .env}
+      - MISP_ADMIN_EMAIL=${MISP_ADMIN_EMAIL:?Set MISP_ADMIN_EMAIL in your private .env}
+      - MISP_ADMIN_PASSPHRASE=${MISP_ADMIN_PASSPHRASE:?Set MISP_ADMIN_PASSPHRASE in your private .env}
+      - MISP_BASEURL=${MISP_BASEURL:?Set MISP_BASEURL in your private .env}
+      - TIMEZONE=Africa/Tunis
+      - INIT=true
+      - CRON_USER_ID=1
+      - REDIS_FQDN=redis
+      - HOSTNAME=${MISP_BASEURL:?Set MISP_BASEURL in your private .env}
+    networks: [SOC_NET]
+
+  misp_mysql:
+    image: mysql/mysql-server:5.7
+    container_name: misp_mysql
+    restart: unless-stopped
+    environment:
+      - MYSQL_DATABASE=mispdb
+      - MYSQL_USER=mispuser
+      - MYSQL_PASSWORD=${MISP_MYSQL_PASSWORD:?Set MISP_MYSQL_PASSWORD in your private .env}
+      - MYSQL_ROOT_PASSWORD=${MISP_MYSQL_ROOT_PASSWORD:?Set MISP_MYSQL_ROOT_PASSWORD in your private .env}
+    volumes:
+      - mispsqldata:/var/lib/mysql
+    networks: [SOC_NET]
+
+  redis:
+    image: redis:latest
+    container_name: redis
+    restart: unless-stopped
+    networks: [SOC_NET]
+
+  misp-modules:
+    image: coolacid/misp-docker:modules-latest
+    container_name: misp-modules
+    restart: unless-stopped
+    environment:
+      - REDIS_BACKEND=redis
+    depends_on: [redis, misp_mysql]
+    networks: [SOC_NET]
+
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n
+    restart: unless-stopped
+    ports:
+      - "${SOAR_BIND_IP:-127.0.0.1}:5678:5678"
+    environment:
+      - N8N_HOST=${N8N_HOST:?Set N8N_HOST in your private .env}
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=${N8N_WEBHOOK_URL:?Set N8N_WEBHOOK_URL in your private .env}
+      - GENERIC_TIMEZONE=Africa/Tunis
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=${N8N_BASIC_AUTH_USER:?Set N8N_BASIC_AUTH_USER in your private .env}
+      - N8N_BASIC_AUTH_PASSWORD=${N8N_BASIC_AUTH_PASSWORD:?Set N8N_BASIC_AUTH_PASSWORD in your private .env}
+      - N8N_SECURE_COOKIE=false
+    volumes:
+      - n8n_data:/home/node/.n8n
+    networks: [SOC_NET]
+
+volumes:
+  cassandradata:
+  elasticsearchdata:
+  thehivedata:
+  mispsqldata:
+  mispdata:
+  n8n_data:
+
+networks:
+  SOC_NET:
+    driver: bridge
