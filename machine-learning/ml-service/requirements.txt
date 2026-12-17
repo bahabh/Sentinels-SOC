@@ -1,0 +1,7 @@
+# Direct versions observed in the working Wazuh VM environment
+fastapi==0.162.2
+uvicorn==0.54.0
+pandas==3.1.1
+joblib==1.6.0
+scikit-learn==1.9.1
+pydantic==2.14.3
